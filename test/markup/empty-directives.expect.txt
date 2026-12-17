@@ -1,0 +1,8 @@
+<span class="hljs-section">User-agent</span>: <span class="hljs-string">*</span>
+<span class="hljs-built_in">Disallow</span>:<span class="hljs-string"></span>
+<span class="hljs-keyword">Sitemap</span>: <span class="hljs-string">https://example.org/sitemap.xml</span>
+<span class="hljs-keyword">Sitemap</span>:<span class="hljs-string"></span>
+<span class="hljs-built_in">Allow</span>: <span class="hljs-string">/public/</span>
+<span class="hljs-built_in">Disallow</span>: <span class="hljs-string">/testbox/</span>
+<span class="hljs-keyword">Sitemap</span>: <span class="hljs-string">https://example.org/other.xml</span>
+<span class="hljs-comment"># comment</span>

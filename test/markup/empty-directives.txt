@@ -1,0 +1,8 @@
+User-agent: *
+Disallow:
+Sitemap: https://example.org/sitemap.xml
+Sitemap:
+Allow: /public/
+Disallow: /testbox/
+Sitemap: https://example.org/other.xml
+# comment
