@@ -21,7 +21,7 @@ module.exports = function (hljs) {
       hljs.NUMBER_MODE,
       {
         className: 'string',
-        begin: '^\\s*(?:user-agent|(?:dis)?allow)\\s*:\\s*',
+        begin: /^[ \t]*(?:user-agent|(?:dis)?allow)[ \t]*:[ \t]*/,
         end: /$/,
         excludeBegin: true,
         relevance: 10,
@@ -31,7 +31,7 @@ module.exports = function (hljs) {
       },
       {
         className: 'string',
-        begin: '^\\s*sitemap\\s*:\\s*',
+        begin: /^[ \t]*sitemap[ \t]*:[ \t]*/,
         end: /$/,
         excludeBegin: true,
         contains: [
