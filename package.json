@@ -1,7 +1,7 @@
 {
   "name": "highlightjs-robots-txt",
   "version": "0.9.1",
-  "description": "Robots.txt grammar for highlight.js",
+  "description": "highlight.js syntax definition for Google's robot.txt format",
   "type": "module",
   "main": "dist/robots-txt.cjs",
   "module": "dist/robots-txt.js",
@@ -25,7 +25,18 @@
     "type": "git",
     "url": "https://github.com/highlightjs/highlightjs-robots-txt.git"
   },
+  "keywords": [
+    "robots.txt",
+    "highlight.js",
+    "highlightjs",
+    "syntax"
+  ],
+  "author": "Thomas LÉVEIL <thomasleveil@gmail.com>",
   "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/highlightjs/highlightjs-robots-txt/issues"
+  },
+  "homepage": "https://github.com/highlightjs/highlightjs-robots-txt",
   "devDependencies": {
     "@rollup/plugin-terser": "^1.1.0",
     "glob": "^11.0.0",
