@@ -16,10 +16,10 @@ Four dist artifacts ship from one grammar source, per the
   global and exports nothing — the classic CDN asset's contract, carried
   into a require()-able module. It never loads highlight.js itself.
 
-### ESM — import and register
+### ESM — the preferred path (Node and browser)
 
-The v12-native path. Import the ESM artifact and register it with your
-highlight.js instance:
+ESM is the preferred path in Node, and the module path for the browser.
+Import the ESM artifact and register it with your highlight.js instance:
 
 ```javascript
 import hljs from 'highlight.js';  // or any highlight.js ESM build
@@ -42,23 +42,27 @@ the canonical v12 snippet):
 </script>
 ```
 
-### CJS — require()
+### CJS — the browser / global-script world (v11)
 
-The CommonJS artifact is the classic CDN asset's contract carried into a
-require()-able module — it registers and exports nothing:
+The v11 core, loaded via a classic script tag, is what puts `hljs` in scope:
+
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.13.0/highlight.min.js"></script>
+```
+
+From your bundler-driven app code, the CommonJS artifact registers against
+that global — the classic CDN asset's contract, carried into a
+require()-able module:
 
 ```javascript
 require('highlightjs-robots-txt');  // registers robots-txt + its aliases
 ```
 
-It assumes your core is already present as an `hljs` global — the classic
-load-order rule carries over: core first, grammar second (in Node, assign
-`global.hljs` before requiring). `require()` returns `{}` by design, just
-like evaluating the old script-tag asset did: the grammar is registered on
-the global, not handed back.
-
-The legacy self-registering script-tag asset (`robots-txt.min.js` as an IIFE)
-is no longer shipped; the browser snippet above replaces it.
+`require()` returns `{}` by design, just like evaluating the old
+script-tag asset did: the grammar is registered on the global, not handed
+back. The old IIFE build is gone — this pairing replaces it in the v11
+global world. In Node, and in v12 browsers, the ESM section above is the
+preferred path.
 
 
 ## License
