@@ -34,7 +34,10 @@ the canonical v12 snippet):
 
 ```html
 <script type="module">
+  // Core import: any highlight.js ESM build — cdn.example.com stands in
+  // for your CDN of choice (the v12 CDN URL once published).
   import hljs from "https://cdn.example.com/highlight.min.js";
+  // Grammar import: unpkg versionless URL tracks the latest release.
   import robotsTxt from "https://unpkg.com/highlightjs-robots-txt/dist/robots-txt.min.js";
 
   hljs.registerLanguage("robots-txt", robotsTxt);
