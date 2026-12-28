@@ -16,33 +16,47 @@ Four dist artifacts ship from one grammar source, per the
   global — the same assumption the classic built assets made. The footer
   never loads highlight.js itself.
 
-### Node or any build system
+### ESM — import and register
+
+The v12-native path. Import the ESM artifact and register it with your
+highlight.js instance:
 
 ```javascript
-// CommonJS: requiring registers the grammar against the existing hljs global
-require('highlightjs-robots-txt');
-
-// ESM: import and register explicitly
-import hljs from 'highlight.js';
+import hljs from 'highlight.js';  // or any highlight.js ESM build
 import robotsTxt from 'highlightjs-robots-txt';
+
 hljs.registerLanguage('robots-txt', robotsTxt);
 hljs.highlightAll();
 ```
 
-### Browser / static sites
-
-The legacy self-registering script-tag asset (`robots-txt.min.js` as an
-IIFE) is no longer shipped. Load the ESM artifact as a module instead:
+In the browser, load both files as modules (the contribution guide carries
+the canonical v12 snippet):
 
 ```html
 <script type="module">
-  // Core import: any highlight.js ESM build / CDN URL — the contribution
-  // guide carries the canonical v12 snippet.
+  import hljs from "https://cdn.example.com/highlight.min.js";
   import robotsTxt from "https://unpkg.com/highlightjs-robots-txt/dist/robots-txt.min.js";
+
   hljs.registerLanguage("robots-txt", robotsTxt);
   hljs.highlightAll();
 </script>
 ```
+
+### CJS — require()
+
+The CommonJS artifact self-registers on load:
+
+```javascript
+require('highlightjs-robots-txt');  // registers robots-txt + its aliases
+```
+
+The footer assumes your core is already present as an `hljs` global — the
+classic load-order rule carries over: core first, grammar second (in Node,
+assign `global.hljs` before requiring). Requiring also returns the grammar
+function, so you can register it on a specific instance yourself.
+
+The legacy self-registering script-tag asset (`robots-txt.min.js` as an IIFE)
+is no longer shipped; the browser snippet above replaces it.
 
 
 ## License
