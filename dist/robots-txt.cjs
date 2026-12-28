@@ -9,7 +9,7 @@ Description: language definition for robots.txt files
 Category: config
 */
 
-function robotsTxt (hljs) {
+function grammar (hljs) {
   var HASH_COMMENT_MODE = hljs.COMMENT('#', '$');
   return {
     aliases: ['robotstxt', 'robots.txt'],
@@ -47,5 +47,8 @@ function robotsTxt (hljs) {
   }
 }
 
-module.exports = robotsTxt;
-hljs.registerLanguage("robots-txt", module.exports);
+// Build input for the CJS pair — the CDN asset's contract in module form:
+// register against the host's existing hljs global and export nothing.
+// require() of the built asset therefore yields {} — exactly like
+// evaluating the classic script-tag asset did.
+hljs.registerLanguage("robots-txt", grammar);
