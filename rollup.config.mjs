@@ -1,9 +1,8 @@
-import { createRequire } from 'module';
 import terser from '@rollup/plugin-terser';
 
-const require = createRequire(import.meta.url);
-const hljsVersion = require('highlight.js/package.json').version;
-const banner = `/*! \`robots-txt\` grammar built and tested with Highlight.js ${hljsVersion} */\n`;
+// Banner is version-free on purpose: the build stamps no highlight.js
+// release, so identical sources always produce identical dist bytes.
+const banner = '/*! `robots-txt` grammar for Highlight.js */\n';
 
 // One config, two passes: plain `rollup -c` writes the readable assets,
 // `rollup -c --environment MINIFY:1` writes the .min pair. The build script

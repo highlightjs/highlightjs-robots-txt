@@ -1,4 +1,4 @@
-/*! `robots-txt` grammar built and tested with Highlight.js 11.13.0 */
+/*! `robots-txt` grammar for Highlight.js */
 
 /*
 Language: robots.txt
