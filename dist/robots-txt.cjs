@@ -48,4 +48,4 @@ function robotsTxt (hljs) {
 }
 
 module.exports = robotsTxt;
-require("highlight.js").registerLanguage("robots-txt", module.exports);
+hljs.registerLanguage("robots-txt", module.exports);

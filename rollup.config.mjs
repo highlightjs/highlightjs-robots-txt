@@ -21,13 +21,16 @@ export default {
       banner
     },
     {
-      // CommonJS — THE self-registering asset: the footer runs on require,
-      // so `require('highlightjs-robots-txt')` yields a registered grammar.
+      // CommonJS — THE self-registering asset: the footer runs on require
+      // and registers against the host's EXISTING hljs global (window.hljs
+      // in a browser, a global assignment in Node). It never loads or
+      // instantiates highlight.js itself — a second core instance would
+      // leave the grammar invisible to the app's own.
       file: `dist/robots-txt${ext}.cjs`,
       format: 'cjs',
       exports: 'default',
       banner,
-      footer: 'require("highlight.js").registerLanguage("robots-txt", module.exports);'
+      footer: 'hljs.registerLanguage("robots-txt", module.exports);'
     }
   ],
   plugins: MINIFY ? [terser()] : []

@@ -12,12 +12,14 @@ Four dist artifacts ship from one grammar source, per the
   (default export: the grammar function; you register it).
 * `dist/robots-txt.cjs` / `dist/robots-txt.min.cjs` — CommonJS,
   **self-registering**: requiring the package registers `robots-txt`
-  (plus its aliases `robotstxt`, `robots.txt`) automatically.
+  (plus its aliases `robotstxt`, `robots.txt`) against the existing `hljs`
+  global — the same assumption the classic built assets made. The footer
+  never loads highlight.js itself.
 
 ### Node or any build system
 
 ```javascript
-// CommonJS: requiring is enough — the grammar self-registers
+// CommonJS: requiring registers the grammar against the existing hljs global
 require('highlightjs-robots-txt');
 
 // ESM: import and register explicitly
