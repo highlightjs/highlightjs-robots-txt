@@ -29,8 +29,7 @@ hljs.registerLanguage('robots-txt', robotsTxt);
 hljs.highlightAll();
 ```
 
-In the browser, load both files as modules (the contribution guide carries
-the canonical v12 snippet):
+In the browser, load both files as modules:
 
 ```html
 <script type="module">
