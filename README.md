@@ -36,7 +36,7 @@ IIFE) is no longer shipped. Load the ESM artifact as a module instead:
 <script type="module">
   // Core import: any highlight.js ESM build / CDN URL — the contribution
   // guide carries the canonical v12 snippet.
-  import robotsTxt from "https://unpkg.com/highlightjs-robots-txt@0.9.1/dist/robots-txt.min.js";
+  import robotsTxt from "https://unpkg.com/highlightjs-robots-txt/dist/robots-txt.min.js";
   hljs.registerLanguage("robots-txt", robotsTxt);
   hljs.highlightAll();
 </script>
