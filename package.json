@@ -1,25 +1,37 @@
 {
   "name": "highlightjs-robots-txt",
   "version": "0.9.1",
-  "description": "highlight.js syntax definition for Google's robot.txt format",
-  "main": "src/robots-txt.js",
+  "description": "Robots.txt grammar for highlight.js",
+  "type": "module",
+  "main": "dist/robots-txt.cjs",
+  "module": "dist/robots-txt.js",
+  "exports": {
+    ".": {
+      "import": "./dist/robots-txt.js",
+      "require": "./dist/robots-txt.cjs"
+    }
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rollup -c && rollup -c --environment MINIFY:1",
+    "pretest": "npm run build",
+    "test": "mocha",
+    "test-markup": "npm test"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/highlightjs/highlightjs-robots-txt.git"
+    "url": "git+https://github.com/highlightjs/highlightjs-robots-txt.git"
   },
-  "keywords": [
-    "robots.txt",
-    "highlight.js",
-    "highlightjs",
-    "syntax"
-  ],
-  "author": "Thomas LÉVEIL <thomasleveil@gmail.com>",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/highlightjs/highlightjs-robots-txt/issues"
-  },
-  "homepage": "https://github.com/highlightjs/highlightjs-robots-txt"
+  "devDependencies": {
+    "@rollup/plugin-terser": "^1.1.0",
+    "glob": "^11.0.0",
+    "highlight.js": "^11.11.1",
+    "mocha": "^11.2.2",
+    "rollup": "^4.0.2",
+    "should": "^13.2.3"
+  }
 }

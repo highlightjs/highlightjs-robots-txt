@@ -5,39 +5,41 @@
 
 ## Usage
 
-Simply include the Highlight.js library in your webpage or Node app, then load this module.
+Four dist artifacts ship from one grammar source, per the
+[language contribution guide](https://highlightjs.readthedocs.io/en/latest/language-contribution.html):
 
-### Static website or simple usage
+* `dist/robots-txt.js` / `dist/robots-txt.min.js` — pure ES modules
+  (default export: the grammar function; you register it).
+* `dist/robots-txt.cjs` / `dist/robots-txt.min.cjs` — CommonJS,
+  **self-registering**: requiring the package registers `robots-txt`
+  (plus its aliases `robotstxt`, `robots.txt`) automatically.
 
-Simply load the module after loading Highlight.js.  You'll use the minified version found in the `dist` directory.  This module is just a CDN build of the language, so it will register itself as the Javascript is loaded.
-
-```html
-<script type="text/javascript" src="/path/to/highlight.min.js"></script>
-<script type="text/javascript" src="/path/to/robots-txt.min.js"></script>
-<script type="text/javascript">
-  hljs.highlightAll();
-</script>
-```
-
-### Using directly from the UNPKG CDN
-
-```html
-<script type="text/javascript"
-  src="https://unpkg.com/highlightjs-robots-txt@0.9.1/dist/robots-txt.min.js"></script>
-```
-
-- More info: <https://unpkg.com>
-
-### With Node or another build system
-
-If you're using Node / Webpack / Rollup / Browserify, etc, simply require the language module, then register it with Highlight.js.
+### Node or any build system
 
 ```javascript
-var hljs = require('highlight.js');
-var hljsRobotsTxt = require('highlightjs-robots-txt');
+// CommonJS: requiring is enough — the grammar self-registers
+require('highlightjs-robots-txt');
 
-hljs.registerLanguage("robots-txt", hljsRobotsTxt);
+// ESM: import and register explicitly
+import hljs from 'highlight.js';
+import robotsTxt from 'highlightjs-robots-txt';
+hljs.registerLanguage('robots-txt', robotsTxt);
 hljs.highlightAll();
+```
+
+### Browser / static sites
+
+The legacy self-registering script-tag asset (`robots-txt.min.js` as an
+IIFE) is no longer shipped. Load the ESM artifact as a module instead:
+
+```html
+<script type="module">
+  // Core import: any highlight.js ESM build / CDN URL — the contribution
+  // guide carries the canonical v12 snippet.
+  import robotsTxt from "https://unpkg.com/highlightjs-robots-txt@0.9.1/dist/robots-txt.min.js";
+  hljs.registerLanguage("robots-txt", robotsTxt);
+  hljs.highlightAll();
+</script>
 ```
 
 
