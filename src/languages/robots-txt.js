@@ -5,7 +5,7 @@ Description: language definition for robots.txt files
 Category: config
 */
 
-module.exports = function (hljs) {
+export default function (hljs) {
   var HASH_COMMENT_MODE = hljs.COMMENT('#', '$');
   return {
     aliases: ['robotstxt', 'robots.txt'],
