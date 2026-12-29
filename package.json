@@ -9,7 +9,9 @@
     ".": {
       "import": "./dist/robots-txt.js",
       "require": "./dist/robots-txt.cjs"
-    }
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
